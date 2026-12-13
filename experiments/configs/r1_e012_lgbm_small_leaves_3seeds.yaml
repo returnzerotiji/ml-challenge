@@ -1,0 +1,15 @@
+base: [configs/default.yaml, configs/validation.yaml]
+exp_id: r1_e012_lgbm_small_leaves_3seeds
+hypothesis: >
+  e010 configuration averaged over 3 model seeds (folds fixed): lower prediction variance and a more stable final candidate; OOF expected equal or slightly higher.
+paths:
+  train: ../../processed/r1_train_v4.parquet
+  test: ../../processed/r1_test_v4.parquet
+model:
+  name: lgbm
+  params: {learning_rate: 0.02, num_leaves: 15, min_child_samples: 60, lambda_l2: 5.0, feature_fraction: 0.5}
+features:
+  families: [level_resid]
+  params:
+    level_resid: {healthy_code: 1}
+seeds: [42, 43, 44]

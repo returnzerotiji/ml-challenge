@@ -1,0 +1,10 @@
+base: [configs/round2/default.yaml, configs/round2/validation.yaml]
+exp_id: r2_e002_lgbm_enc
+hypothesis: >
+  H1 (multi-ship). v1 + encounter features: raw-window v1 enc_* and interpolated 10-min-grid enc2_*
+  (partners within 0.5 km, long / slow-offshore / moving-together meetings, partner vessel types).
+  Should lift fuel_transfer, catch_transshipment, rescue_assist, rendezvous_wait and so macro-F1.
+  Pre-declared bar vs r2_e001: OOF macro-F1 delta >= +0.005, better on >= 4/5 folds, bootstrap P >= 0.8.
+paths:
+  train: ../../processed/r2_train_v2.parquet
+  test: ../../processed/r2_test_v2.parquet

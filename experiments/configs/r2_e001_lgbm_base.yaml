@@ -1,0 +1,10 @@
+base: [configs/round2/default.yaml, configs/round2/validation.yaml]
+exp_id: r2_e001_lgbm_base
+hypothesis: >
+  BASELINE. Per-ship v1 features (kinematics, gaps, receiver/position consistency, identity
+  consistency, region-relative ports/MPA/licence geography, registry/port-call/licence side tables),
+  no multi-ship encounter features. LightGBM multiclass, stratified-group 5-fold (group = encounter component).
+data:
+  drop_cols: [grp, enc_partners, enc_max_windows, enc_max_slow_off, enc_partners_long, enc_slow_off_partners,
+              enc_long_fishing, enc_long_reefer, enc_long_tanker, enc_long_bunker, enc_long_tug, enc_long_cargo,
+              enc_long_research]

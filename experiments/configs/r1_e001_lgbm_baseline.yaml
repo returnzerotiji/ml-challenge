@@ -1,0 +1,12 @@
+base: [configs/default.yaml, configs/validation.yaml]
+exp_id: r1_e001_lgbm_physics_v1
+hypothesis: >
+  Physics-guided features (order-tracked harmonics at the machine's own rpm, half-orders,
+  hum guards, 400-1000 Hz envelope spectrum at the fitted bearing's fault orders, time-domain
+  impulsiveness/asymmetry) + metadata, modelled with LightGBM, separate the 5 classes well.
+  Expect macro-F1 far above the starter's band-energy features (to be measured in e002).
+model:
+  name: lgbm
+  params: {}
+features:
+  families: []

@@ -1,0 +1,16 @@
+base: [configs/round2/default.yaml, configs/round2/validation.yaml]
+exp_id: r2_e008_lgbm_cl_prune
+hypothesis: >
+  Lever A2 (label noise ~10%): fold-internal confident learning. Inner 4-fold OOF on the training fold only;
+  per-class self-confidence thresholds; drop rows whose confident class differs from the label, at most 15% per
+  class. Validation labels untouched. Same v1 features, folds and LightGBM params as e001.
+  Pre-declared Gate 1 bar vs r2_e001 (raw, no weights): OOF macro-F1 >= 0.3430 (+0.020), better on >= 4/5 folds,
+  bootstrap P >= 0.80. Report nested class-weight gain and test research_survey share. One of 3 pre-declared Lever A variants (e007-e009).
+model:
+  name: lgbm_cl
+  params: {learning_rate: 0.05, num_leaves: 31, min_child_samples: 20, feature_fraction: 0.5,
+           cl_inner_folds: 4, cl_inner_rounds: 80, cl_cap: 0.15, cl_mode: prune}
+data:
+  drop_cols: [grp, enc_partners, enc_max_windows, enc_max_slow_off, enc_partners_long, enc_slow_off_partners,
+              enc_long_fishing, enc_long_reefer, enc_long_tanker, enc_long_bunker, enc_long_tug, enc_long_cargo,
+              enc_long_research]

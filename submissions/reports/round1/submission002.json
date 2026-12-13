@@ -1,0 +1,144 @@
+{
+  "submission_id": "submission002",
+  "file": "submission002.csv",
+  "created": "2026-12-03T13:53:43",
+  "exp_id": "r1_e002_lgbm_physics_v2",
+  "model": "lgbm",
+  "features": "raw",
+  "validation": "stratified_kfold k=5 r=1 holdout=0.0",
+  "metric": "f1_macro",
+  "greater_is_better": true,
+  "honest_score": 0.9673590696050363,
+  "oof_score": 0.9673590696050363,
+  "cv_mean": 0.9673570663346011,
+  "cv_std": 0.004752099897092758,
+  "worst_fold": 0.9593182464302586,
+  "n_folds": 5,
+  "holdout_score": null,
+  "nested_score": null,
+  "n_rows": 10000,
+  "pred_sha256": "f41db127f83f9881083a4d331fd9293ae1bc35a6afe1ed13047063e3320ead63",
+  "sample_sha256": "8e9522bdd1f9301aa6be2c4530b243f2e34594254b3646a6b7d1c89bde7986ba",
+  "uploaded": false,
+  "upload_date": "",
+  "public_lb": "",
+  "note": "Best single model so far: +0.0017 OOF vs submission001, not worse on any fold (precise zero-padded order amplitudes + multi-band envelope).",
+  "round": "round1",
+  "path": "submissions\\round1\\submission002.csv",
+  "validation_checks": [
+    "column names and order match sample",
+    "row count 10000",
+    "ID coverage exact, no duplicates",
+    "ID order matches sample",
+    "no missing / non-finite values; dtypes and ranges valid"
+  ],
+  "validation_checks_on_disk": [
+    "column names and order match sample",
+    "row count 10000",
+    "ID coverage exact, no duplicates",
+    "ID order matches sample",
+    "no missing / non-finite values; dtypes and ranges valid"
+  ],
+  "fold_scores": [
+    {
+      "repeat": 0,
+      "fold": 0,
+      "n_val": 4000,
+      "score": 0.9593182464302586
+    },
+    {
+      "repeat": 0,
+      "fold": 1,
+      "n_val": 4000,
+      "score": 0.9674707256513505
+    },
+    {
+      "repeat": 0,
+      "fold": 2,
+      "n_val": 4000,
+      "score": 0.971600796139881
+    },
+    {
+      "repeat": 0,
+      "fold": 3,
+      "n_val": 4000,
+      "score": 0.9698717850159415
+    },
+    {
+      "repeat": 0,
+      "fold": 4,
+      "n_val": 4000,
+      "score": 0.9685237784355737
+    }
+  ],
+  "best_iterations": [
+    136,
+    174,
+    153,
+    155,
+    145
+  ],
+  "model_params": {},
+  "blend_weights": null,
+  "seeds": [
+    42
+  ],
+  "fold_key": "round1_stratified_kfold_k5_r1_s42_h0.0",
+  "config_hash": "fdf87f68f1",
+  "git_commit": "-dirty",
+  "libs": {
+    "numpy": "2.3.5",
+    "pandas": "3.0.5",
+    "sklearn": "1.9.0",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.4.1",
+    "catboost": "1.2.10"
+  },
+  "hypothesis": "e001 errors concentrate on imbalance<->healthy (306) and bearing_fault->healthy (159). H1 precise 1X..16X amplitudes from an 8x zero-padded FFT (removes ~15% scalloping noise), H2 multi-band squared-envelope fault scores + band kurtosis (weak knocks, varying ring band), H3 orders 11-16X (blade tones vs looseness). Same model and folds as e001; expect OOF gain concentrated in imbalance/healthy/bearing F1.\n",
+  "experiment_config": {
+    "round": "round1",
+    "seed": 42,
+    "paths": {
+      "raw_dir": "data/raw/round1",
+      "train": "../../processed/r1_train_v2.parquet",
+      "test": "../../processed/r1_test_v2.parquet",
+      "sample_submission": "sample_submission.csv",
+      "submissions_dir": "submissions/round1"
+    },
+    "data": {
+      "id_col": "id",
+      "submission_target_col": "label",
+      "train_target_col": "label",
+      "drop_cols": [],
+      "categorical_cols": "auto",
+      "group_col": null,
+      "time_col": null
+    },
+    "task": {
+      "type": "multiclass",
+      "metric": "f1_macro",
+      "prediction": "label",
+      "submission_format": "csv",
+      "clip": null
+    },
+    "model": {
+      "name": "lgbm",
+      "params": {},
+      "early_stopping_rounds": 200,
+      "num_boost_round": 5000
+    },
+    "features": {
+      "families": []
+    },
+    "validation": {
+      "scheme": "stratified_kfold",
+      "n_splits": 5,
+      "n_repeats": 1,
+      "shuffle": true,
+      "holdout_frac": 0.0
+    },
+    "exp_id": "r1_e002_lgbm_physics_v2",
+    "hypothesis": "e001 errors concentrate on imbalance<->healthy (306) and bearing_fault->healthy (159). H1 precise 1X..16X amplitudes from an 8x zero-padded FFT (removes ~15% scalloping noise), H2 multi-band squared-envelope fault scores + band kurtosis (weak knocks, varying ring band), H3 orders 11-16X (blade tones vs looseness). Same model and folds as e001; expect OOF gain concentrated in imbalance/healthy/bearing F1.\n"
+  },
+  "prediction_summary": {}
+}

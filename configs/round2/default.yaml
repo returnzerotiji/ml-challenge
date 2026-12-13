@@ -1,0 +1,43 @@
+# ============================================================
+# ROUND 2 (Dark Fleet) base configuration. Source: data/raw/round2/PROBLEM_STATEMENT.md
+# Features: src/features/r2_ships.py -> data/processed/r2_{train,test,unl}_v1.parquet
+# ============================================================
+round: round2
+seed: 42
+
+paths:
+  raw_dir: data/raw/round2
+  train: ../../processed/r2_train_v1.parquet
+  test: ../../processed/r2_test_v1.parquet
+  sample_submission: sample_submission.csv     # columns id,label; 15,000 rows ("Submission format")
+  submissions_dir: submissions/round2
+
+data:
+  id_col: id                     # test ship_id, named `id` in the sample submission
+  submission_target_col: label
+  train_target_col: label        # train_labels.csv (~10% wrong labels, per the statement)
+  drop_cols: [grp]               # CV group (encounter component), never a feature
+  categorical_cols: auto
+  group_col: grp                 # ships that met must not straddle folds
+  time_col: null
+
+task:
+  type: multiclass               # one of 18 behaviours per ship ("The task")
+  metric: f1_macro               # "Macro-F1 over all 18 classes" ("Evaluation")
+  prediction: label
+  submission_format: csv
+  clip: null
+
+model:
+  name: lgbm
+  params: {learning_rate: 0.05, num_leaves: 31, min_child_samples: 20, feature_fraction: 0.5}
+  early_stopping_rounds: 100
+  num_boost_round: 3000
+
+features:
+  families: []
+
+# Hard compute budget for every experiment (projected after each fold; see src/run_cv.py)
+budget:
+  max_runtime_s: 900
+  max_rss_mb: 10000

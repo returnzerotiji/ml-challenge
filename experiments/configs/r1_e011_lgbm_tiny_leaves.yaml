@@ -1,0 +1,14 @@
+base: [configs/default.yaml, configs/validation.yaml]
+exp_id: r1_e011_lgbm_tiny_leaves
+hypothesis: >
+  Follow-up to e010 (15 leaves +0.0006, lower fold std): does stronger regularisation (7 leaves, min_child 100, L2 10) continue the trend or underfit?
+paths:
+  train: ../../processed/r1_train_v4.parquet
+  test: ../../processed/r1_test_v4.parquet
+model:
+  name: lgbm
+  params: {learning_rate: 0.02, num_leaves: 7, min_child_samples: 100, lambda_l2: 10.0, feature_fraction: 0.5}
+features:
+  families: [level_resid]
+  params:
+    level_resid: {healthy_code: 1}

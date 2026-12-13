@@ -1,0 +1,13 @@
+base: [configs/default.yaml, configs/validation.yaml]
+exp_id: r1_e004_lgbm_physics_v3
+hypothesis: >
+  161 bearing faults are missed as healthy in e002 (70% motor_base: weak knocks). A sharper
+  envelope detector (4x zero-padded squared-envelope spectrum, local-floor SNR, comb over fault
+  harmonics 1-5, BPFI sidebands) raises bearing_fault recall without hurting healthy precision.
+  Same model/folds as e002.
+paths:
+  train: ../../processed/r1_train_v3.parquet
+  test: ../../processed/r1_test_v3.parquet
+model:
+  name: lgbm
+  params: {}

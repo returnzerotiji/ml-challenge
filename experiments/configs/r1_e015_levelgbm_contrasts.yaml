@@ -1,0 +1,21 @@
+base: [configs/default.yaml, configs/validation.yaml]
+paths:
+  train: ../../processed/r1_train_v5.parquet
+  test: ../../processed/r1_test_v5.parquet
+seeds: [42, 43, 44]
+model:
+  name: lgbm
+  params: {learning_rate: 0.02, num_leaves: 15, min_child_samples: 60, lambda_l2: 5.0, feature_fraction: 0.5}
+exp_id: r1_e015_levelgbm_contrasts
+hypothesis: >
+  G2 on top of G1 (e014): explicit imbalance contrasts (1X excess minus 2X/3X excess = harmonic ratio relative
+  to the machine's healthy ratio), lg_1X x log(load), low-load conveyor and mid-load compressor indicators and
+  their products with lg_1X. Screening: imbalance-vs-misalignment AUC 0.995, imbalance-vs-healthy weaker than
+  lg_1X alone, so the gain (if any) is interactions trees find hard to form.
+data:
+  drop_cols: [v5b_band_150_400, v5b_band_250_1000, v5b_band_500_900, v5b_ring_minus_low, v5b_hump48, v5b_comb8_bpfo, v5b_comb8_bpfi, v5b_comb8_bsf, v5b_comb8_best, v5b_comb8_best_500_1000, v5b_comb8_nharm, v5b_envmax_any, v5k_env_kurt, v5k_log_env_kurt, v5k_kurt_gt10, v5k_top_frac, v5k_resid_kurt, v5k_max_p99, v5k_n_events, v5k_impulse_minus_period]
+features:
+  families: [level_resid, level_gbm]
+  params:
+    level_resid: {healthy_code: 1}
+    level_gbm: {healthy_code: 1, zscore: true, contrasts: true}

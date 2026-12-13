@@ -1,0 +1,16 @@
+base: [configs/default.yaml, configs/validation.yaml]
+exp_id: r1_e019_null_seeds48
+hypothesis: >
+  NULL CONTROL (no feature change): exact e012 config with seeds [48, 49, 50]. Measures how much a
+  3-seed OOF macro-F1 moves from realisation noise alone, to calibrate the keep/reject threshold for e014-e018.
+paths:
+  train: ../../processed/r1_train_v4.parquet
+  test: ../../processed/r1_test_v4.parquet
+seeds: [48, 49, 50]
+model:
+  name: lgbm
+  params: {learning_rate: 0.02, num_leaves: 15, min_child_samples: 60, lambda_l2: 5.0, feature_fraction: 0.5}
+features:
+  families: [level_resid]
+  params:
+    level_resid: {healthy_code: 1}

@@ -1,0 +1,14 @@
+# Core (Python 3.12). Exact resolved versions are frozen to requirements.lock.txt
+numpy
+pandas
+pyarrow
+scipy
+scikit-learn
+lightgbm
+xgboost
+catboost
+pyyaml
+psutil
+matplotlib
+pytest
+torch   # Round 2 sequence net; CUDA build pinned in requirements.lock.txt

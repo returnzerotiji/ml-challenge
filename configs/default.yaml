@@ -1,0 +1,41 @@
+# ============================================================
+# ROUND 1 base configuration.
+# Every value marked TBD MUST be filled from the official
+# problem statement / data dictionary. Nothing here is assumed.
+# Experiment configs in experiments/configs/ override this file.
+# ============================================================
+round: round1
+seed: 42
+
+paths:
+  raw_dir: data/raw/round1
+  train: ../../processed/r1_train_v1.parquet   # features built by src/features/r1_vibration.py from train_vibration.npy + train_machines.csv
+  test: ../../processed/r1_test_v1.parquet
+  sample_submission: sample_submission.csv   # official, from factory_doctor_round1.zip (PROBLEM_STATEMENT.md s.6)
+  submissions_dir: submissions/round1
+
+data:
+  id_col: id                       # PROBLEM_STATEMENT.md s.6
+  submission_target_col: label     # PROBLEM_STATEMENT.md s.6
+  train_target_col: label          # train_machines.csv
+  drop_cols: []                    # columns excluded from features (leaky / identifiers)
+  categorical_cols: auto           # 'auto' = object/category/bool dtype columns
+  group_col: null                  # set if records share an entity (customer, patient, ...)
+  time_col: null                   # set if test is in the future relative to train
+
+task:
+  type: multiclass                 # 5 labels, exactly one per machine (s.2)
+  metric: f1_macro                 # macro-averaged F1 over the 5 labels (s.5)
+  # What the submission expects: proba (P(class=1)), label, or value.
+  prediction: label                # label strings, exactly as spelled (s.6)
+  submission_format: csv           # 'A CSV with exactly two columns' (s.6)
+  clip: null                       # e.g. [0, 1] for probabilities; [0, null] for non-negative targets
+
+model:
+  name: lgbm
+  params: {}
+  early_stopping_rounds: 200
+  num_boost_round: 5000
+
+features:
+  families: []                     # names from src/features/registry.py, applied fold-safely

@@ -1,0 +1,14 @@
+base: [configs/default.yaml, configs/validation.yaml]
+exp_id: r1_e002_lgbm_physics_v2
+hypothesis: >
+  e001 errors concentrate on imbalance<->healthy (306) and bearing_fault->healthy (159).
+  H1 precise 1X..16X amplitudes from an 8x zero-padded FFT (removes ~15% scalloping noise),
+  H2 multi-band squared-envelope fault scores + band kurtosis (weak knocks, varying ring band),
+  H3 orders 11-16X (blade tones vs looseness). Same model and folds as e001; expect OOF gain
+  concentrated in imbalance/healthy/bearing F1.
+paths:
+  train: ../../processed/r1_train_v2.parquet
+  test: ../../processed/r1_test_v2.parquet
+model:
+  name: lgbm
+  params: {}

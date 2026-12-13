@@ -1,0 +1,18 @@
+base: [configs/default.yaml, configs/validation.yaml]
+exp_id: r1_e007_lgbm_v4_levelresid
+hypothesis: >
+  Each machine has a hidden overall vibration scale (healthy 1X residual correlates 0.68 with the
+  broadband floor). Fold-safe ridge "healthy level" models (fit on training-fold healthy rows:
+  metadata x load/power/rpm + spectral level references) turn 1X/2X/3X/half-orders/ring band/rms
+  into "excess over this machine's healthy level" (single-feature AUC imbalance 0.948->0.986,
+  ring band 0.922->0.981). Trees cannot easily form these diagonal combinations. Same folds as e006.
+paths:
+  train: ../../processed/r1_train_v4.parquet
+  test: ../../processed/r1_test_v4.parquet
+model:
+  name: lgbm
+  params: {}
+features:
+  families: [level_resid]
+  params:
+    level_resid: {healthy_code: 1}

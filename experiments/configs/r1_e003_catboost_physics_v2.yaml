@@ -1,0 +1,11 @@
+base: [configs/default.yaml, configs/validation.yaml]
+exp_id: r1_e003_catboost_physics_v2
+hypothesis: >
+  A different GBDT implementation (catboost, GPU) on the v2 features and identical folds reaches
+  a similar OOF macro-F1 with errors partly uncorrelated with LightGBM e002, enabling a blend gain.
+paths:
+  train: ../../processed/r1_train_v2.parquet
+  test: ../../processed/r1_test_v2.parquet
+model:
+  name: catboost
+  params: {}

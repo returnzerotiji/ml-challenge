@@ -1,0 +1,14 @@
+base: [configs/round2/default.yaml, configs/round2/validation.yaml]
+exp_id: r2_e024_lgbm_v5_shiftrobust
+hypothesis: >
+  Overnight Block 3 (GBDT side): shift-robust table v5 = v1 minus sea-specific columns (weather, depth,
+  distance-to-shore, RSSI/receiver-distance stats) and the v1 absolute-date bug columns, plus registry-history and
+  port-call dynamics with correct unix times. Same LightGBM params and folds as e001. Judged in nested blends with
+  e012 (and e001) + nested class weights vs 0.3645.
+paths:
+  train: ../../processed/r2_train_v5.parquet
+  test: ../../processed/r2_test_v5.parquet
+data:
+  drop_cols: [grp, enc_partners, enc_max_windows, enc_max_slow_off, enc_partners_long, enc_slow_off_partners,
+              enc_long_fishing, enc_long_reefer, enc_long_tanker, enc_long_bunker, enc_long_tug, enc_long_cargo,
+              enc_long_research]

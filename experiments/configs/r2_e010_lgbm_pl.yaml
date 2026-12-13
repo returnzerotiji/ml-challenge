@@ -1,0 +1,19 @@
+base: [configs/round2/default.yaml, configs/round2/validation.yaml]
+exp_id: r2_e010_lgbm_pl
+hypothesis: >
+  Lever C (domain adaptation): fold-internal pseudo-labelling of the 25k unlabelled Bay of Bengal ships. Per outer
+  fold a teacher (e001 params, 80 fixed rounds) trained on that fold's training rows only labels the unlabelled ships;
+  accept confidence >= 0.70 with a per-class cap of 0.5 x training-fold prior x 25,000 (dry run:
+  3.5k-4.7k accepted per fold, 0 research_survey); append at weight 0.5; the student is early-stopped on the
+  Arabian Sea validation fold exactly like e001. Same v1 features and folds. Pre-declared gates (user): CV gate
+  nested class-weighted OOF >= 0.3502 (incumbent 0.3552 - 0.005), else KILLED and no submission; distribution
+  gate: flag any class > 20% of test predictions; public gate for submission003: >= 0.3258.
+model:
+  name: lgbm_pl
+  params: {learning_rate: 0.05, num_leaves: 31, min_child_samples: 20, feature_fraction: 0.5,
+           pl_path: data/processed/r2_unl_v1.parquet, pl_tau: 0.7, pl_cap_factor: 0.5, pl_weight: 0.5,
+           pl_teacher_rounds: 80}
+data:
+  drop_cols: [grp, enc_partners, enc_max_windows, enc_max_slow_off, enc_partners_long, enc_slow_off_partners,
+              enc_long_fishing, enc_long_reefer, enc_long_tanker, enc_long_bunker, enc_long_tug, enc_long_cargo,
+              enc_long_research]

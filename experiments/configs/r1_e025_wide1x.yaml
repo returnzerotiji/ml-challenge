@@ -1,0 +1,23 @@
+base: [configs/default.yaml, configs/validation.yaml]
+exp_id: r1_e025_wide1x
+hypothesis: >
+  Healthy-1X ceiling, Gate 1 (seeds 42-44): e021 (G1+G4) plus lgw_h_ord_1x / lgwz_h_ord_1x from a healthy-level
+  model whose LightGBM stage sees all 208 1X-free columns (no hum50). Gate 0: healthy OOF R2 0.7536 -> 0.8093,
+  residual sd 0.213 -> 0.187 (but imbalance-vs-healthy AUC flat, 0.98803 -> 0.98784). KILL unless OOF macro-F1
+  >= 0.9710 (e021 0.97048) and log loss <= 0.1340 (e021 0.13425).
+paths:
+  train: ../../processed/r1_train_v5.parquet
+  test: ../../processed/r1_test_v5.parquet
+seeds: [42, 43, 44]
+model:
+  name: lgbm
+  params: {learning_rate: 0.02, num_leaves: 15, min_child_samples: 60, lambda_l2: 5.0, feature_fraction: 0.5}
+data:
+  drop_cols: [v5k_env_kurt, v5k_log_env_kurt, v5k_kurt_gt10, v5k_top_frac, v5k_resid_kurt, v5k_max_p99, v5k_n_events, v5k_impulse_minus_period]
+features:
+  families: [level_resid, level_gbm, level_gbm_wide]
+  params:
+    level_resid: {healthy_code: 1}
+    level_gbm: {healthy_code: 1, zscore: true,
+                targets: [h_ord_1x, h_ord_2x, h_ord_3x, band_400_1000, v5b_band_150_400, v5b_band_250_1000, v5b_band_500_900]}
+    level_gbm_wide: {healthy_code: 1, zscore: true}

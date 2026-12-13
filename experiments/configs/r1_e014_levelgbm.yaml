@@ -1,0 +1,21 @@
+base: [configs/default.yaml, configs/validation.yaml]
+paths:
+  train: ../../processed/r1_train_v5.parquet
+  test: ../../processed/r1_test_v5.parquet
+seeds: [42, 43, 44]
+model:
+  name: lgbm
+  params: {learning_rate: 0.02, num_leaves: 15, min_child_samples: 60, lambda_l2: 5.0, feature_fraction: 0.5}
+exp_id: r1_e014_levelgbm
+hypothesis: >
+  G1 (slice diagnosis): 81% of imbalance->healthy misses sit inside the healthy 1X spread. A tighter healthy-level
+  model (ridge + regularised LightGBM on the ridge residual, healthy rows of the training fold only) raises healthy
+  R2 for 1X 0.693 -> 0.755 and missed-vs-healthy AUC in every machine type (compressor 0.856 -> 0.876, fan
+  0.795 -> 0.871). Adds lg_ 1X/2X/3X/ring-band + lgz_h_ord_1x on top of e012 (same model, folds, seeds 42-44).
+data:
+  drop_cols: [v5b_band_150_400, v5b_band_250_1000, v5b_band_500_900, v5b_ring_minus_low, v5b_hump48, v5b_comb8_bpfo, v5b_comb8_bpfi, v5b_comb8_bsf, v5b_comb8_best, v5b_comb8_best_500_1000, v5b_comb8_nharm, v5b_envmax_any, v5k_env_kurt, v5k_log_env_kurt, v5k_kurt_gt10, v5k_top_frac, v5k_resid_kurt, v5k_max_p99, v5k_n_events, v5k_impulse_minus_period]
+features:
+  families: [level_resid, level_gbm]
+  params:
+    level_resid: {healthy_code: 1}
+    level_gbm: {healthy_code: 1, zscore: true}

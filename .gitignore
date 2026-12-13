@@ -1,0 +1,96 @@
+# ------------------------------------------------------------------
+# Competition data and anything derived from it: NEVER commit.
+# The official files are not included in this repository (data/README.md).
+# ------------------------------------------------------------------
+data/raw/
+data/repro/
+data/interim/*
+data/processed/*
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+/*.csv
+/*.parquet
+/PROBLEM_STATEMENT.md
+*.parquet
+*.feather
+*.npy
+*.npz
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.ipynb
+
+# Model outputs, predictions and checkpoints
+artifacts/models/*
+artifacts/oof/*
+!artifacts/models/.gitkeep
+!artifacts/oof/.gitkeep
+artifacts/xwt/
+artifacts/ssl/
+artifacts/semi/
+artifacts/tab1_gpu/
+artifacts/tabdiv/
+artifacts/reports/repro*
+artifacts/reports/ro_*
+experiments/predictions/*
+experiments/logs/*
+!experiments/predictions/.gitkeep
+!experiments/logs/.gitkeep
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.pkl
+*.pickle
+*.joblib
+*.cbm
+catboost_info/
+
+# Submission files contain test-set predictions: never commit
+submissions/round*/submission[0-9]*.csv
+submissions/round*/*.INVALID.csv
+submissions/round*/cand_*.csv
+tmp_parallel/
+
+# Logs and scratch output
+*.log
+*.out
+tmp/
+scratch/
+
+# Secrets and local configuration
+.env
+.env.*
+*.env
+credentials*.json
+kaggle.json
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+.netrc
+.git-credentials
+**/settings.local.json
+.mcp.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

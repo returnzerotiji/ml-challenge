@@ -1,0 +1,14 @@
+base: [configs/default.yaml, configs/validation.yaml]
+exp_id: r1_e006_lgbm_physics_v4
+hypothesis: >
+  Measured shaft speed deviates from the tachometer by up to +-1% (beyond the +-0.6-0.8% windows
+  used so far), so order amplitudes and bearing fault lines were often measured off-peak. v4 adds
+  a spectrum-estimated shaft speed, orders measured at it, and +-2% wide fault-line search
+  (single-feature AUC bearing-vs-healthy 0.955 -> 0.976; imbalance-vs-healthy 0.957 -> 0.972).
+  Same model and folds as e002.
+paths:
+  train: ../../processed/r1_train_v4.parquet
+  test: ../../processed/r1_test_v4.parquet
+model:
+  name: lgbm
+  params: {}

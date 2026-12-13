@@ -1,0 +1,144 @@
+{
+  "submission_id": "submission001",
+  "file": "submission001.csv",
+  "created": "2026-12-03T13:38:42",
+  "exp_id": "r1_e001_lgbm_physics_v1",
+  "model": "lgbm",
+  "features": "raw",
+  "validation": "stratified_kfold k=5 r=1 holdout=0.0",
+  "metric": "f1_macro",
+  "greater_is_better": true,
+  "honest_score": 0.9656805382486671,
+  "oof_score": 0.9656805382486671,
+  "cv_mean": 0.9656749576442719,
+  "cv_std": 0.004152638813449754,
+  "worst_fold": 0.9592845238047307,
+  "n_folds": 5,
+  "holdout_score": null,
+  "nested_score": null,
+  "n_rows": 10000,
+  "pred_sha256": "78170934badf17f225488d1c1da211c84c1b629911af5d1a131de6451a565140",
+  "sample_sha256": "8e9522bdd1f9301aa6be2c4530b243f2e34594254b3646a6b7d1c89bde7986ba",
+  "uploaded": false,
+  "upload_date": "",
+  "public_lb": "",
+  "note": "First genuine baseline; secures Round 2 qualification. Physics features + LightGBM.",
+  "round": "round1",
+  "path": "submissions\\round1\\submission001.csv",
+  "validation_checks": [
+    "column names and order match sample",
+    "row count 10000",
+    "ID coverage exact, no duplicates",
+    "ID order matches sample",
+    "no missing / non-finite values; dtypes and ranges valid"
+  ],
+  "validation_checks_on_disk": [
+    "column names and order match sample",
+    "row count 10000",
+    "ID coverage exact, no duplicates",
+    "ID order matches sample",
+    "no missing / non-finite values; dtypes and ranges valid"
+  ],
+  "fold_scores": [
+    {
+      "repeat": 0,
+      "fold": 0,
+      "n_val": 4000,
+      "score": 0.9592845238047307
+    },
+    {
+      "repeat": 0,
+      "fold": 1,
+      "n_val": 4000,
+      "score": 0.9655466497454087
+    },
+    {
+      "repeat": 0,
+      "fold": 2,
+      "n_val": 4000,
+      "score": 0.9708873931714116
+    },
+    {
+      "repeat": 0,
+      "fold": 3,
+      "n_val": 4000,
+      "score": 0.9665526400375611
+    },
+    {
+      "repeat": 0,
+      "fold": 4,
+      "n_val": 4000,
+      "score": 0.9661035814622474
+    }
+  ],
+  "best_iterations": [
+    144,
+    171,
+    164,
+    171,
+    149
+  ],
+  "model_params": {},
+  "blend_weights": null,
+  "seeds": [
+    42
+  ],
+  "fold_key": "round1_stratified_kfold_k5_r1_s42_h0.0",
+  "config_hash": "c0ea8c5f4b",
+  "git_commit": "-dirty",
+  "libs": {
+    "numpy": "2.3.5",
+    "pandas": "3.0.5",
+    "sklearn": "1.9.0",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.4.1",
+    "catboost": "1.2.10"
+  },
+  "hypothesis": "Physics-guided features (order-tracked harmonics at the machine's own rpm, half-orders, hum guards, 400-1000 Hz envelope spectrum at the fitted bearing's fault orders, time-domain impulsiveness/asymmetry) + metadata, modelled with LightGBM, separate the 5 classes well. Expect macro-F1 far above the starter's band-energy features (to be measured in e002).\n",
+  "experiment_config": {
+    "round": "round1",
+    "seed": 42,
+    "paths": {
+      "raw_dir": "data/raw/round1",
+      "train": "../../processed/r1_train_v1.parquet",
+      "test": "../../processed/r1_test_v1.parquet",
+      "sample_submission": "sample_submission.csv",
+      "submissions_dir": "submissions/round1"
+    },
+    "data": {
+      "id_col": "id",
+      "submission_target_col": "label",
+      "train_target_col": "label",
+      "drop_cols": [],
+      "categorical_cols": "auto",
+      "group_col": null,
+      "time_col": null
+    },
+    "task": {
+      "type": "multiclass",
+      "metric": "f1_macro",
+      "prediction": "label",
+      "submission_format": "csv",
+      "clip": null
+    },
+    "model": {
+      "name": "lgbm",
+      "params": {},
+      "early_stopping_rounds": 200,
+      "num_boost_round": 5000
+    },
+    "features": {
+      "families": []
+    },
+    "validation": {
+      "scheme": "stratified_kfold",
+      "n_splits": 5,
+      "n_repeats": 1,
+      "shuffle": true,
+      "holdout_frac": 0.0
+    },
+    "exp_id": "r1_e001_lgbm_physics_v1",
+    "hypothesis": "Physics-guided features (order-tracked harmonics at the machine's own rpm, half-orders, hum guards, 400-1000 Hz envelope spectrum at the fitted bearing's fault orders, time-domain impulsiveness/asymmetry) + metadata, modelled with LightGBM, separate the 5 classes well. Expect macro-F1 far above the starter's band-energy features (to be measured in e002).\n"
+  },
+  "prediction_summary": {}
+}

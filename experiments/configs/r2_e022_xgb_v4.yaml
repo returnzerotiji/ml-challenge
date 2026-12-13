@@ -1,0 +1,21 @@
+base: [configs/round2/default.yaml, configs/round2/validation.yaml]
+exp_id: r2_e022_xgb_v4
+hypothesis: >
+  Wave 1 Track B (distinct model family + richer track features): XGBoost (GPU hist) on v4 = v1 + 29 track
+  phase/pattern features, regularized against ~10% label noise (depth 6, min_child_weight 10, lambda 5,
+  subsample 0.8, colsample 0.5, eta 0.05). Judged only inside a nested blend with e001/e012: keep if nested >= 0.3665
+  and no test class > 18%.
+paths:
+  train: ../../processed/r2_train_v4.parquet
+  test: ../../processed/r2_test_v4.parquet
+model:
+  name: xgb
+  params: {eta: 0.05, max_depth: 6, min_child_weight: 10, lambda: 5.0, subsample: 0.8, colsample_bytree: 0.5}
+  early_stopping_rounds: 100
+  num_boost_round: 3000
+budget:
+  max_runtime_s: 1800
+data:
+  drop_cols: [grp, enc_partners, enc_max_windows, enc_max_slow_off, enc_partners_long, enc_slow_off_partners,
+              enc_long_fishing, enc_long_reefer, enc_long_tanker, enc_long_bunker, enc_long_tug, enc_long_cargo,
+              enc_long_research]

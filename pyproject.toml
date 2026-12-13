@@ -1,0 +1,12 @@
+[project]
+name = "hack4hack-ml-challenge"
+version = "0.1.0"
+description = "Reproducible solution pipeline for the Hack4Hack ML Challenge 2026"
+requires-python = ">=3.11,<3.13"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.setuptools.packages.find]
+include = ["src*"]

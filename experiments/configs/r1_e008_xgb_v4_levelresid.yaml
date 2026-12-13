@@ -1,0 +1,15 @@
+base: [configs/default.yaml, configs/validation.yaml]
+exp_id: r1_e008_xgb_v4_levelresid
+hypothesis: >
+  xgb on the e007 feature set (v4 + fold-safe level residuals) gives a comparable model whose errors
+  differ from LightGBM e007, for a blend/stack. Same folds.
+paths:
+  train: ../../processed/r1_train_v4.parquet
+  test: ../../processed/r1_test_v4.parquet
+model:
+  name: xgb
+  params: {}
+features:
+  families: [level_resid]
+  params:
+    level_resid: {healthy_code: 1}

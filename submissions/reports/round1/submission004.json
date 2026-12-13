@@ -1,0 +1,199 @@
+{
+  "submission_id": "submission004",
+  "file": "submission004.csv",
+  "created": "2026-12-03T17:30:29",
+  "exp_id": "r1_e024_g1g4_9seeds",
+  "model": "lgbm",
+  "features": "level_resid,level_gbm",
+  "validation": "stratified_kfold k=5 r=1 holdout=0.0",
+  "metric": "f1_macro",
+  "greater_is_better": true,
+  "honest_score": 0.9702688218212586,
+  "oof_score": 0.9702688218212586,
+  "cv_mean": 0.970262055619906,
+  "cv_std": 0.003948702329824872,
+  "worst_fold": 0.9639274142360896,
+  "n_folds": 5,
+  "holdout_score": null,
+  "nested_score": null,
+  "n_rows": 10000,
+  "pred_sha256": "f941a275d20948909c0a5c9ed0d23eaae7fa10f1e94d4bebad4e8507b8555801",
+  "sample_sha256": "8e9522bdd1f9301aa6be2c4530b243f2e34594254b3646a6b7d1c89bde7986ba",
+  "uploaded": false,
+  "upload_date": "",
+  "public_lb": "",
+  "note": "G1 healthy-level ridge+LightGBM residuals + G4 v5 bearing features; LightGBM e010 params averaged over 9 seeds (42-50). OOF 0.97027 (no OOF-tuned weights) vs 9-seed matched control 0.96933 (+0.00094, 5/5 folds, 3/3 paired seed sets) and vs submission003 e013 nested 0.96957 (+0.0007). No CNN: nested blend 0.96995 and LR stacker 0.97012 are both below the GBDT alone. 35 test labels differ from submission003.",
+  "round": "round1",
+  "path": "submissions\\round1\\submission004.csv",
+  "validation_checks": [
+    "column names and order match sample",
+    "row count 10000",
+    "ID coverage exact, no duplicates",
+    "ID order matches sample",
+    "no missing / non-finite values; dtypes and ranges valid"
+  ],
+  "validation_checks_on_disk": [
+    "column names and order match sample",
+    "row count 10000",
+    "ID coverage exact, no duplicates",
+    "ID order matches sample",
+    "no missing / non-finite values; dtypes and ranges valid"
+  ],
+  "fold_scores": [
+    {
+      "repeat": 0,
+      "fold": 0,
+      "n_val": 4000,
+      "score": 0.9639274142360896
+    },
+    {
+      "repeat": 0,
+      "fold": 1,
+      "n_val": 4000,
+      "score": 0.9707037712592221
+    },
+    {
+      "repeat": 0,
+      "fold": 2,
+      "n_val": 4000,
+      "score": 0.974014058892218
+    },
+    {
+      "repeat": 0,
+      "fold": 3,
+      "n_val": 4000,
+      "score": 0.9730172873328428
+    },
+    {
+      "repeat": 0,
+      "fold": 4,
+      "n_val": 4000,
+      "score": 0.9696477463791572
+    }
+  ],
+  "best_iterations": null,
+  "model_params": {
+    "learning_rate": 0.02,
+    "num_leaves": 15,
+    "min_child_samples": 60,
+    "lambda_l2": 5.0,
+    "feature_fraction": 0.5
+  },
+  "blend_weights": null,
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+  ],
+  "fold_key": "round1_stratified_kfold_k5_r1_s42_h0.0",
+  "config_hash": "057f639be8",
+  "git_commit": "-dirty",
+  "libs": {
+    "numpy": "2.3.5",
+    "pandas": "3.0.5",
+    "sklearn": "1.9.0",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.4.1",
+    "catboost": "1.2.10"
+  },
+  "hypothesis": "Selected Round 1 GBDT: v5 features minus knock guard, level_resid + level_gbm (G1: ridge+LightGBM healthy-level residuals for 1X/2X/3X/ring band + 1X z-score; G4: v5 bearing bands/comb/hump + level residuals of the 150-400/250-1000/500-900 Hz bands); e010 LightGBM params; equal average of seeds 42-50 (e021 + e023 x2). 9-seed matched control (e012 + e019 x2) 0.96933; this +0.00094, positive in 5/5 folds and in 3/3 paired seed sets. CNN blend and LR stacking both lower its score in nested CV, so no CNN.",
+  "experiment_config": {
+    "round": "round1",
+    "seed": 42,
+    "paths": {
+      "raw_dir": "data/raw/round1",
+      "train": "../../processed/r1_train_v5.parquet",
+      "test": "../../processed/r1_test_v5.parquet",
+      "sample_submission": "sample_submission.csv",
+      "submissions_dir": "submissions/round1"
+    },
+    "data": {
+      "id_col": "id",
+      "submission_target_col": "label",
+      "train_target_col": "label",
+      "drop_cols": [
+        "v5k_env_kurt",
+        "v5k_log_env_kurt",
+        "v5k_kurt_gt10",
+        "v5k_top_frac",
+        "v5k_resid_kurt",
+        "v5k_max_p99",
+        "v5k_n_events",
+        "v5k_impulse_minus_period"
+      ],
+      "categorical_cols": "auto",
+      "group_col": null,
+      "time_col": null
+    },
+    "task": {
+      "type": "multiclass",
+      "metric": "f1_macro",
+      "prediction": "label",
+      "submission_format": "csv",
+      "clip": null
+    },
+    "model": {
+      "name": "lgbm",
+      "params": {
+        "learning_rate": 0.02,
+        "num_leaves": 15,
+        "min_child_samples": 60,
+        "lambda_l2": 5.0,
+        "feature_fraction": 0.5
+      },
+      "early_stopping_rounds": 200,
+      "num_boost_round": 5000
+    },
+    "features": {
+      "families": [
+        "level_resid",
+        "level_gbm"
+      ],
+      "params": {
+        "level_resid": {
+          "healthy_code": 1
+        },
+        "level_gbm": {
+          "healthy_code": 1,
+          "zscore": true,
+          "targets": [
+            "h_ord_1x",
+            "h_ord_2x",
+            "h_ord_3x",
+            "band_400_1000",
+            "v5b_band_150_400",
+            "v5b_band_250_1000",
+            "v5b_band_500_900"
+          ]
+        }
+      }
+    },
+    "validation": {
+      "scheme": "stratified_kfold",
+      "n_splits": 5,
+      "n_repeats": 1,
+      "shuffle": true,
+      "holdout_frac": 0.0
+    },
+    "exp_id": "r1_e024_g1g4_9seeds",
+    "hypothesis": "Selected Round 1 GBDT: v5 features minus knock guard, level_resid + level_gbm (G1: ridge+LightGBM healthy-level residuals for 1X/2X/3X/ring band + 1X z-score; G4: v5 bearing bands/comb/hump + level residuals of the 150-400/250-1000/500-900 Hz bands); e010 LightGBM params; equal average of seeds 42-50 (e021 + e023 x2). 9-seed matched control (e012 + e019 x2) 0.96933; this +0.00094, positive in 5/5 folds and in 3/3 paired seed sets. CNN blend and LR stacking both lower its score in nested CV, so no CNN.",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ]
+  },
+  "prediction_summary": {}
+}

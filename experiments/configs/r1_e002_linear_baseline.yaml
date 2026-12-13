@@ -1,0 +1,10 @@
+base: [configs/default.yaml, configs/validation.yaml]
+exp_id: r1_e002_linear_baseline
+hypothesis: >
+  A regularised linear model (one-hot + median impute + scaling) sets a floor and
+  measures how much non-linearity is worth. Low correlation with GBDT = blend diversity.
+model:
+  name: linear
+  params: {}
+features:
+  families: []

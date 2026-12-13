@@ -1,0 +1,10 @@
+# Round 2 validation. Test = a different sea (Bay of Bengal, Oct-Nov) vs train (Arabian Sea, Jun-Aug).
+# Stratified (18 imbalanced classes, macro-F1) + grouped by encounter component, so both ships of a
+# fuel transfer / transshipment / rescue / identity swap land in the same fold (no partner leakage).
+# Rationale and shift analysis: research/modelling/VALIDATION_round2.md
+validation:
+  scheme: stratified_group_kfold
+  n_splits: 5
+  n_repeats: 1
+  shuffle: true
+  holdout_frac: 0.0

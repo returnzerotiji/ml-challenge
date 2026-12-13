@@ -1,0 +1,20 @@
+base: [configs/default.yaml, configs/validation.yaml]
+paths:
+  train: ../../processed/r1_train_v5.parquet
+  test: ../../processed/r1_test_v5.parquet
+seeds: [42, 43, 44]
+model:
+  name: lgbm
+  params: {learning_rate: 0.02, num_leaves: 15, min_child_samples: 60, lambda_l2: 5.0, feature_fraction: 0.5}
+exp_id: r1_e016_temp_resid
+hypothesis: >
+  G3 alone on e012: temperature residual over the fold-safe healthy expectation given machine_type, sensor_mount,
+  load, power, age (missed motor_base bearings median 47.5 C vs healthy 44.9 C). Prior check: metadata explain
+  none of healthy temperature (val R2 -0.03), so expected ~no gain over raw temperature_c.
+data:
+  drop_cols: [v5b_band_150_400, v5b_band_250_1000, v5b_band_500_900, v5b_ring_minus_low, v5b_hump48, v5b_comb8_bpfo, v5b_comb8_bpfi, v5b_comb8_bsf, v5b_comb8_best, v5b_comb8_best_500_1000, v5b_comb8_nharm, v5b_envmax_any, v5k_env_kurt, v5k_log_env_kurt, v5k_kurt_gt10, v5k_top_frac, v5k_resid_kurt, v5k_max_p99, v5k_n_events, v5k_impulse_minus_period]
+features:
+  families: [level_resid, level_gbm]
+  params:
+    level_resid: {healthy_code: 1}
+    level_gbm: {healthy_code: 1, targets: [], temperature: true}

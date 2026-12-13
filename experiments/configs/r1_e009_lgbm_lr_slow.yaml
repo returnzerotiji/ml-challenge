@@ -1,0 +1,14 @@
+base: [configs/default.yaml, configs/validation.yaml]
+exp_id: r1_e009_lgbm_lr_slow
+hypothesis: >
+  Default lr 0.03 stops at ~140 iterations; a slower lr (0.01) with stronger subsampling finds a smoother optimum on the e007 features (variance reduction).
+paths:
+  train: ../../processed/r1_train_v4.parquet
+  test: ../../processed/r1_test_v4.parquet
+model:
+  name: lgbm
+  params: {learning_rate: 0.01, feature_fraction: 0.5, num_leaves: 31, min_child_samples: 30}
+features:
+  families: [level_resid]
+  params:
+    level_resid: {healthy_code: 1}

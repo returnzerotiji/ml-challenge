@@ -1,0 +1,11 @@
+# Validation scheme. The choice MUST be justified in
+# research/modelling/VALIDATION.md after the data audit
+# (group / temporal structure, adversarial validation result).
+validation:
+  scheme: stratified_kfold   # iid machines, no group/time structure, train~test (DATA_AUDIT.md)
+  n_splits: 5
+  n_repeats: 1         # >1 = repeated CV with different shuffles (variance estimate)
+  shuffle: true
+  # Independent holdout carved off BEFORE CV and never used for model selection
+  # until the final check. Fraction of train rows (0 disables).
+  holdout_frac: 0.0

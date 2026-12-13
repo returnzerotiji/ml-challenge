@@ -1,0 +1,14 @@
+base: [configs/default.yaml, configs/validation.yaml]
+exp_id: r1_e010_lgbm_small_leaves
+hypothesis: >
+  With ~280 partly redundant features and 1% label noise, smaller trees (15 leaves, min_child 60, stronger L2) generalise better than 31 leaves.
+paths:
+  train: ../../processed/r1_train_v4.parquet
+  test: ../../processed/r1_test_v4.parquet
+model:
+  name: lgbm
+  params: {learning_rate: 0.02, num_leaves: 15, min_child_samples: 60, lambda_l2: 5.0, feature_fraction: 0.5}
+features:
+  families: [level_resid]
+  params:
+    level_resid: {healthy_code: 1}
